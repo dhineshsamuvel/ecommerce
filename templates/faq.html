@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}FAQs | Omic Wears{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Frequently Asked Questions</h1>
+
+    <div class="faq-item mb-3 p-3 border rounded bg-white shadow-sm">
+        <p class="question fw-bold text-primary" style="cursor:pointer;">What is the purpose of this website?</p>
+        <div class="answer text-muted" style="display:none;">
+            <p>This website provides information and resources to help users understand our services and offerings.</p>
+        </div>
+    </div>
+
+    <div class="faq-item mb-3 p-3 border rounded bg-white shadow-sm">
+        <p class="question fw-bold text-primary" style="cursor:pointer;">How can I contact customer support?</p>
+        <div class="answer text-muted" style="display:none;">
+            <p>You can reach our customer support team via the contact form on our website or by emailing support@example.com.</p>
+        </div>
+    </div>
+
+    <div class="faq-item mb-3 p-3 border rounded bg-white shadow-sm">
+        <p class="question fw-bold text-primary" style="cursor:pointer;">Is my personal information safe?</p>
+        <div class="answer text-muted" style="display:none;">
+            <p>Yes, we take privacy seriously and use industry-standard security measures to protect your data.</p>
+        </div>
+    </div>
+
+    <div class="faq-item mb-3 p-3 border rounded bg-white shadow-sm">
+        <p class="question fw-bold text-primary" style="cursor:pointer;">How do I reset my password?</p>
+        <div class="answer text-muted" style="display:none;">
+            <p>Click on the "Forgot Password" link on the login page and follow the instructions to reset your password.</p>
+        </div>
+    </div>
+
+    <div class="faq-item mb-3 p-3 border rounded bg-white shadow-sm">
+        <p class="question fw-bold text-primary" style="cursor:pointer;">Where can I find more information?</p>
+        <div class="answer text-muted" style="display:none;">
+            <p>Visit our About page or contact us directly for more detailed information about our services.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const questions = document.querySelectorAll('.question');
+        questions.forEach(q => {
+            q.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+    });
+</script>
+{% endblock %}

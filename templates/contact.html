@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Omic Clothing{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Contact Us</h1>
+    <div class="info">
+        We'd love to hear from you! Please fill out the form below and our team will get back to you as soon as possible.
+    </div>
+
+    <form method="post" action="{% url 'contact' %}">
+        {% csrf_token %}
+
+        <div>
+            <label for="{{ form.name.id_for_label }}">Name</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <div style="color:red;">{{ form.name.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="{{ form.email.id_for_label }}">Email Address</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div style="color:red;">{{ form.email.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+            {{ form.phone }}
+            {% if form.phone.errors %}
+                <div style="color:red;">{{ form.phone.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="{{ form.address.id_for_label }}">Address</label>
+            {{ form.address }}
+            {% if form.address.errors %}
+                <div style="color:red;">{{ form.address.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit">Send Message</button>
+    </form>
+
+    <div class="contact-details">
+        <strong>Omic Clothing</strong>
+        123 Fashion Avenue, New York, NY 10001<br>
+        Email: support@omicclothing.com<br>
+        Phone: +1 (555) 123-4567
+    </div>
+
+    {% if messages %}
+    <script>
+    {% for message in messages %}
+        alert("{{ message|escapejs }}");
+    {% endfor %}
+    </script>
+    {% endif %}
+</div>
+{% endblock %}
